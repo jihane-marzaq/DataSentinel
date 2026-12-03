@@ -1,0 +1,12 @@
+=> objectif est  de develloper une platforme pour analyser la qualité des données.
+
+=> SQLAlchemy : gérer les connexions et les requêtes vers PostgreSQL.
+   Psycopg 3 : pilote qui permet à Python de communiquer avec PostgreSQL.
+
+=> Pipline d'extraction : lire les huit tables Olist depuis PostgreSQL, de vérifier leur structure et leur volume, puis d'enregistrer un rapport d'exécution sans créer de copies CSV volumineuses.   
+
+**DataSentinel – Plateforme de surveillance de la qualité des données e-commerce**
+
+- Développement d’un pipeline Data Engineering exploitant le dataset e-commerce Olist, avec ingestion de PostgreSQL vers Google BigQuery via Python.
+- Mise en place de contrôles automatisés de qualité des données : détection des valeurs nulles, des doublons, des incohérences référentielles et validation de l’intégrité des relations entre clients, commandes et produits.
+- Transformation et modélisation des données avec dbt selon une architecture Medallion (Bronze, Silver, Gold), avec orchestration du pipeline prévue via Apache Airflow.

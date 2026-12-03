@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: olist_raw
+    database: datasentinel-512220
+    schema: datasentinel_raw
+    description: "Tables brutes du dataset e-commerce Olist"
+    tables:
+      - name: olist_customers
+      - name: olist_orders
+      - name: olist_order_items
+      - name: olist_order_payments
+      - name: olist_products
+      - name: olist_sellers
+      - name: olist_order_reviews
+      - name: olist_category_translation

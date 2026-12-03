@@ -1,0 +1,1 @@
+1=> une base PostgreSQL locale opérationnelle, 8 tables Olist importées et vérifiées, et une configuration de connexion airbyte avec postgresql avec  un utilisateur de lecture prêt pour Airbyte.

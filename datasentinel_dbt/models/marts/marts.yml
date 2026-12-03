@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Table analytique avec une ligne par commande Olist"
+    columns:
+      - name: order_id
+        description: "Identifiant unique de la commande"
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: items_total
+        data_tests:
+          - not_null
+      - name: payment_total
+        data_tests:
+          - not_null

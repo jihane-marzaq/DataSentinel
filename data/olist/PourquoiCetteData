@@ -1,0 +1,171 @@
+Nous utilisons le dataset Brazilian E-Commerce Public Dataset by Olist.
+
+Olist est une plateforme e-commerce brésilienne qui met en relation des vendeurs et des clients.
+
+Le dataset représente des transactions e-commerce réelles anonymisées.
+
+Il permet d'étudier :
+- Les commandes des clients.
+- Les produits achetés.
+- Les vendeurs.
+- Les paiements.
+- Les livraisons.
+- Les avis des clients.
+Exemple concret
+Imagine qu'une cliente commande trois produits sur une plateforme e-commerce.
+
+Elle achète :
+- Un produit à 100 R$.
+- Un produit à 50 R$.
+- Un produit à 30 R$.
+Elle paie également 25 R$ de frais de livraison.
+
+La commande représente :
+Information	Valeur
+Nombre d'articles	3
+Montant des articles	180 R$
+Frais de livraison	25 R$
+Montant total payé	205 R$
+
+Dans notre dataset, ces informations ne sont pas nécessairement stockées dans une seule table.
+
+Elles sont réparties dans plusieurs tables relationnelles.
+
+C'est précisément le type de problème que nous résolvons avec notre pipeline DataSentinel.
+
+
+
+2. Les 8 tables que nous utilisons
+Nous avons déjà importé les 8 tables Olist dans PostgreSQL, dans le schéma raw.
+
+Voici ce qu'elles représentent.
+
+1. olist_customers
+Données clients
+Contient les informations des clients :
+- Identifiant client.
+- Identifiant unique du client.
+- Code postal.
+- Ville.
+- État brésilien.
+Exemple : un client situé à São Paulo.
+
+Type de données : identifiants, texte, codes géographiques.
+
+
+
+
+2. olist_orders
+Données commandes
+Contient :
+- Identifiant de commande.
+- Identifiant client.
+- Statut de commande.
+- Date d'achat.
+- Date d'approbation.
+- Date de livraison réelle.
+- Date de livraison estimée.
+Exemple : une commande achetée le 10 janvier et livrée le 18 janvier.
+
+Type de données : identifiants, catégories de statut, dates et timestamps.
+
+
+
+
+3. olist_order_items
+Données articles
+Contient les détails des articles associés aux commandes :
+- Identifiant de commande.
+- Identifiant produit.
+- Identifiant vendeur.
+- Prix de l'article.
+- Frais de livraison.
+- Numéro de l'article dans la commande.
+Exemple : une commande avec trois produits peut contenir trois lignes dans cette table.
+
+Type de données : identifiants, nombres entiers, montants décimaux.
+
+
+
+
+4. olist_order_payments
+Données paiements
+Contient :
+- Identifiant de commande.
+- Type de paiement.
+- Nombre de mensualités.
+- Montant du paiement.
+Exemple : paiement par carte bancaire ou voucher.
+
+Une commande peut avoir plusieurs lignes de paiement.
+
+Type de données : catégories, nombres entiers, montants décimaux.
+
+
+
+
+5. olist_order_reviews
+Données avis clients
+Contient :
+- Identifiant de commande.
+- Identifiant d'avis.
+- Score de satisfaction.
+- Commentaire du client.
+- Dates de création et de réponse.
+Exemple : un client attribue une note de 5 sur 5.
+
+Type de données : nombres, texte libre, dates.
+
+
+
+
+6. olist_sellers
+Données vendeurs
+Contient :
+- Identifiant vendeur.
+- Code postal.
+- Ville.
+- État.
+Exemple : un vendeur situé dans l'État de São Paulo.
+
+Type de données : identifiants, texte et codes géographiques.
+
+
+
+
+7. olist_products
+Données produits
+Contient :
+- Identifiant produit.
+- Catégorie.
+- Dimensions du produit.
+- Poids.
+- Nombre de photos.
+- Description et mesures disponibles.
+Exemple : un produit appartenant à la catégorie mobilier.
+
+Type de données : identifiants, texte, nombres et dimensions.
+
+
+
+
+8. olist_category_translation
+Données de traduction
+Contient :
+- Nom de catégorie original en portugais.
+- Nom de catégorie traduit en anglais.
+Exemple : traduction d'une catégorie de produits brésilienne.
+
+Type de données : texte.
+
+
+6. Pourquoi ce dataset est intéressant pour DataSentinel ?
+Parce qu'il contient plusieurs types de données et plusieurs relations.
+
+Cela nous permet de démontrer des compétences concrètes :
+- Data ingestion : charger les données depuis PostgreSQL vers BigQuery.
+- Data modeling : construire des modèles staging et Gold.
+- Data quality : vérifier les identifiants, les valeurs NULL et les références.
+- Data transformation : agréger les articles et les paiements.
+- Data orchestration : automatiser les étapes avec Airflow.
+- Data visualization : présenter les résultats avec Streamlit.
